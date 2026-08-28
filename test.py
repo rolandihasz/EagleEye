@@ -1,13 +1,13 @@
-import gradio as gr
+# import gradio as gr
 
-def greet(name, intensity):
-    return "Hello, " + name + "!" * int(intensity)
+# def greet(name, intensity):
+#     return "Hello, " + name + "!" * int(intensity)
 
-demo = gr.Interface(
-    fn=greet,
-    inputs=["text", "slider"],
-    outputs=["text"],
-    api_name="predict"
-)
+# demo = gr.Interface(
+#     fn=greet,
+#     inputs=["text", "slider"],
+#     outputs=["text"],
+#     api_name="predict"
+# )
 
-demo.launch()
+# demo.launch()
