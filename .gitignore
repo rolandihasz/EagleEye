@@ -184,3 +184,4 @@ cython_debug/
 dataset/
 dataset_sorted/
 unsorted_images/
+*.7z
