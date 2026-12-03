@@ -1,4 +1,4 @@
-# EagleEye Ai model
+# EagleEye Ai Model
 
 My first deep learning project — a PyTorch Convolutional Neural Network (**EagleEyeNet**) built to recognize 3-digit round numbers from live screen/webcam feeds and log them automatically.
 
