@@ -1,0 +1,19 @@
+services:
+  eagleeye-training:
+    image: pytorch/pytorch:latest
+    container_name: eagleeye_workspace
+    ports:
+      - "8888:8888"
+    volumes:
+      - .:/workspace         # Mounts your current Windows folder to /workspace in the container
+    working_dir: /workspace
+    command: >
+      bash -c "pip install jupyterlab opencv-python matplotlib && 
+      jupyter lab --ip=0.0.0.0 --allow-root --no-browser"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

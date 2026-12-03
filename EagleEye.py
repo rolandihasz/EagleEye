@@ -17,8 +17,8 @@ transform = transforms.Compose([
 ])
 
 # Load datasets using your folder structure
-train_dataset = datasets.ImageFolder(root='dataset/train', transform=transform)
-val_dataset = datasets.ImageFolder(root='dataset/val', transform=transform)
+train_dataset = datasets.ImageFolder(root='dataset_sorted/train', transform=transform)
+val_dataset = datasets.ImageFolder(root='dataset_sorted/val', transform=transform)
 
 train_loader = DataLoader(train_dataset, batch_size=32, shuffle=True)
 val_loader = DataLoader(val_dataset, batch_size=32, shuffle=False)

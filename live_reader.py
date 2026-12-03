@@ -3,7 +3,10 @@ import torch
 import torch.nn as nn
 from torchvision import transforms
 from PIL import Image
-
+import os
+import time
+import csv
+from datetime import datetime
 # 1. Define the exact same architecture used in training
 class EagleEyeNet(nn.Module):
     def __init__(self):
@@ -21,6 +24,7 @@ class EagleEyeNet(nn.Module):
         x = torch.relu(self.fc1(x))
         x = self.fc2(x)
         return x
+time.sleep(5)  # import time
 
 # 2. Setup Device & Load Model
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -47,12 +51,20 @@ def predict_digit(cropped_img):
 # 4. Open Webcam Stream (0 is usually the default webcam index)
 cap = cv2.VideoCapture(0)
 
-# Adjust these coordinates to match the exact 3-digit bounding box on your screen
+# Adjust these cooqrdinates to match the exact 3-digit bounding box on your screen
 # FORMAT: [Y_START : Y_END, X_START : X_END]
 ROI_Y, ROI_H = 10, 60
 ROI_X, ROI_W = 560, 65
 
 print("EagleEye live feed active. Press 'q' to exit.")
+
+log_filename = "rounds.csv"
+if not os.path.exists(log_filename):
+    with open(log_filename, mode='w', newline='') as file:
+        writer = csv.writer(file)
+        writer.writerow(["Time", "Round"])
+
+last_logged_round = None
 
 while cap.isOpened():
     ret, frame = cap.read()
@@ -79,6 +91,14 @@ while cap.isOpened():
         d3 = predict_digit(d3_crop)
         
         current_round = f"{d1}{d2}{d3}"
+
+        if current_round != last_logged_round:
+            current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            print(f"[{current_time}] New round detected: {current_round}")
+            with open(log_filename, mode='a', newline='') as file:
+                writer = csv.writer(file)
+                writer.writerow([current_time, current_round])
+            last_logged_round = current_round
 
         # Draw the detected round number on the screen preview
         text = f"Round: {current_round}"
